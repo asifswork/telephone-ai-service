@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "mrcp"
+    metrics_path: "/api/metrics"
+    static_configs:
+      - targets: ["mrcp:9090"]
+    # If ADMIN_AUTH_TOKEN is set, put the same token here:
+    # bearer_token: "YOUR_ADMIN_TOKEN"

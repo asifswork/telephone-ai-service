@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+logs
+observability/prometheus-data
+observability/grafana-data
+.tmp
+.DS_Store
+.git

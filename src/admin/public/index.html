@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MRCP Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MRCP Admin</div>
+    <div class="status" id="status">connecting...</div>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>Access</h2>
+      <div class="row">
+        <label>Admin Token</label>
+        <input id="token" type="password" placeholder="Optional" />
+      </div>
+      <div class="row">
+        <button id="saveToken">Save Token</button>
+        <span class="hint">Used for API + WebSocket auth headers</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Service Stats</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Resources</h2>
+      <div class="stats" id="resources"></div>
+    </section>
+
+    <section class="panel">
+      <h2>ASR Defaults</h2>
+      <div class="row">
+        <label>Default Model</label>
+        <input id="model" type="text" placeholder="default" />
+      </div>
+      <div class="row">
+        <label>Default Language</label>
+        <input id="language" type="text" placeholder="ar-SA" />
+      </div>
+      <div class="row">
+        <button id="setModel">Apply</button>
+        <span class="hint" id="modelStatus"></span>
+      </div>
+    </section>
+
+    <section class="panel full">
+      <h2>Live Sessions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>UUID</th>
+            <th>Trace ID</th>
+            <th>Status</th>
+            <th>Resource</th>
+            <th>Peer</th>
+            <th>Codec</th>
+            <th>Language</th>
+            <th>Model</th>
+            <th>Duration</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="sessions"></tbody>
+      </table>
+    </section>
+
+    <section class="panel full">
+      <h2>Events</h2>
+      <div class="events" id="events"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
